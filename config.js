@@ -1,0 +1,231 @@
+// PORTFOLIO CONTENT
+// This is the only file you need to edit to update the website.
+//
+// Tips
+// - Keep text inside "quotes" and put a comma after each item.
+// - Anything left as "" or [ ] stays hidden on the website, including its
+//   menu link. Fill it in and it appears.
+// - Save this file, then refresh the website to see the change.
+
+window.PORTFOLIO = {
+
+  // ---------------------------------------------------------------
+  // PROFILE
+  // ---------------------------------------------------------------
+  profile: {
+    name: "Vidushi Sewmika",
+    photo: "assets/img/profile.jpg",
+    // Typed one after another on the home screen, after "I'm". Do not use commas.
+    typed: ["an aspiring Data Scientist", "a Data Science undergraduate", "a Python developer"],
+    email: "vidusewofficial@gmail.com",
+    phone: "",
+    location: "Sri Lanka",
+    social: {
+      linkedin: "https://www.linkedin.com/in/vidushi-sewmika-6a9350255",
+      github: "https://github.com/vidusewofficial",
+      kaggle: "",
+      twitter: "",
+      facebook: "",
+      instagram: ""
+    }
+  },
+
+  // ---------------------------------------------------------------
+  // ABOUT
+  // ---------------------------------------------------------------
+  about: {
+    heading: "Data Science undergraduate and aspiring Data Scientist",
+    intro: "I'm currently studying for a degree in Data Science, with a strong interest in Artificial Intelligence and Software Development.",
+    text: [
+      "I enjoy learning new technologies, solving problems, and building practical projects that turn ideas into meaningful solutions.",
+      "I'm continuously developing my technical knowledge through academic studies, certifications, and hands-on projects, with a goal of becoming a skilled technology professional."
+    ],
+    facts: [
+      { label: "Degree", value: "Data Science (in progress)" },
+      { label: "University", value: "SLIIT" },
+      { label: "Location", value: "Sri Lanka" },
+      { label: "Email", value: "vidusewofficial@gmail.com" },
+      { label: "Birthday", value: "" },
+      { label: "Website", value: "" },
+      { label: "Open to", value: "" }   // for example "Internships"
+    ]
+  },
+
+  // ---------------------------------------------------------------
+  // STATS (hidden while empty). Use real numbers only. Example:
+  //   { icon: "bi-journal-richtext", number: 3, label: "Projects on GitHub" },
+  // Icon names: https://icons.getbootstrap.com
+  // ---------------------------------------------------------------
+  stats: [
+  ],
+
+  // ---------------------------------------------------------------
+  // SKILLS
+  // Write a skill as "Python". To show a progress bar instead, write
+  //   { name: "Python", level: 60 }
+  // "next" is for things you plan to learn.
+  // ---------------------------------------------------------------
+  skills: [
+    { category: "Programming Languages", items: ["Python", "Java", "JavaScript", "SQL"], next: [] },
+    { category: "Data Analysis", items: ["NumPy", "Jupyter Notebook"], next: ["Pandas", "Matplotlib", "Seaborn"] },
+    { category: "Databases", items: ["MySQL"], next: [] },
+    { category: "Web Development", items: ["React", "Spring Boot", "REST APIs", "HTML", "CSS"], next: [] },
+    { category: "Tools", items: ["GitHub", "Postman", "Maven", "Vite", "Anaconda"], next: [] }
+  ],
+
+  // ---------------------------------------------------------------
+  // RESUME: EDUCATION (newest first)
+  // ---------------------------------------------------------------
+  education: [
+    {
+      title: "Undergraduate degree in Data Science", // replace with your exact degree title
+      period: "In progress",                         // for example "2025 - Present"
+      place: "SLIIT, Faculty of Computing",
+      text: "",                                      // for example "Year 2, Semester 1"
+      points: ["Built WebTourGuide, a tour guide platform, as part of a university group project."]
+    }
+  ],
+
+  // ---------------------------------------------------------------
+  // RESUME: EXPERIENCE (hidden while empty, newest first). Example:
+  //   {
+  //     title: "Data Science Intern",
+  //     period: "June 2027 - August 2027",
+  //     place: "Company, City",
+  //     text: "",
+  //     points: ["What you did", "What you achieved"]
+  //   },
+  // ---------------------------------------------------------------
+  experience: [
+  ],
+
+  // ---------------------------------------------------------------
+  // CV / RESUME FILE
+  // 1. Save your CV in the "cv" folder as Vidushi-Sewmika-CV.pdf
+  // 2. Change "available" from false to true.
+  // ---------------------------------------------------------------
+  cv: {
+    available: false,
+    file: "cv/Vidushi-Sewmika-CV.pdf"
+  },
+
+  // ---------------------------------------------------------------
+  // PROJECTS
+  // "id" is used in the web address: small letters and dashes only.
+  // "category" creates the filter buttons.
+  // Images: save them in assets/img/portfolio. The first is the cover,
+  // and all of them appear on the project's details page.
+  // ---------------------------------------------------------------
+  projects: [
+    {
+      id: "webtourguide",
+      title: "WebTourGuide",
+      category: "Web Development",
+      type: "University group project",
+      date: "",
+      summary: "A platform for managing tourist destinations, tour packages, guides and bookings in Sri Lanka.",
+      description: [
+        "WebTourGuide is a full-stack web application for managing tourist destinations, tour packages, tour guides and bookings in Sri Lanka. It was built as a university group project.",
+        "The backend uses Java and Spring Boot with a MySQL database, and the frontend uses React."
+      ],
+      tags: ["Java", "Spring Boot", "MySQL", "React", "Vite"],
+      code: "https://github.com/vidusewofficial/WebTourGuide",
+      demo: "",
+      images: [
+        { file: "assets/img/portfolio/webtourguide-1.jpg", alt: "Illustration of a travel route through hills" },
+        { file: "assets/img/portfolio/webtourguide-2.jpg", alt: "Illustration of an island map with stops" },
+        { file: "assets/img/portfolio/webtourguide-3.jpg", alt: "Illustration of a confirmed booking ticket" }
+      ]
+    },
+    {
+      id: "numpy-practice",
+      title: "NumPy Practice",
+      category: "Data Science",
+      type: "Learning notebooks",
+      date: "",
+      summary: "Notebooks and a cheat sheet covering arrays, indexing, masking and operations.",
+      description: [
+        "A set of Jupyter notebooks and a beginner-friendly cheat sheet for NumPy.",
+        "It covers creating arrays, indexing and selection, Boolean masking, mathematical operations and axis logic, with exercises and solutions."
+      ],
+      tags: ["Python", "NumPy", "Jupyter Notebook"],
+      code: "https://github.com/vidusewofficial/NumPy-Practice",
+      demo: "",
+      images: [
+        { file: "assets/img/portfolio/numpy-1.jpg", alt: "Illustration of a number array as 3D blocks" },
+        { file: "assets/img/portfolio/numpy-2.jpg", alt: "Illustration of a heatmap" },
+        { file: "assets/img/portfolio/numpy-3.jpg", alt: "Illustration of sine and cosine curves" }
+      ]
+    },
+    {
+      id: "python-practice",
+      title: "Python Practice",
+      category: "Data Science",
+      type: "Learning notebooks",
+      date: "",
+      summary: "Notebooks on data types, control flow, functions and crash course exercises.",
+      description: [
+        "Jupyter notebooks that record my progress with Python as a foundation for Data Science.",
+        "They cover data types, conditional statements and loops, functions and methods, lambda expressions, and crash course exercise solutions."
+      ],
+      tags: ["Python", "Jupyter Notebook", "Anaconda"],
+      code: "https://github.com/vidusewofficial/Python-Practice",
+      demo: "",
+      images: [
+        { file: "assets/img/portfolio/python-1.jpg", alt: "Illustration of Python code in an editor window" },
+        { file: "assets/img/portfolio/python-2.jpg", alt: "Illustration of a loop" },
+        { file: "assets/img/portfolio/python-3.jpg", alt: "Illustration of nested data structures" }
+      ]
+    }
+  ],
+
+  // ---------------------------------------------------------------
+  // CERTIFICATIONS (hidden while empty, newest first)
+  // Save the images in assets/img/certificates. Example:
+  //   {
+  //     title: "Name on the certificate",
+  //     issuer: "Issuing organization",
+  //     date: "December 2026",
+  //     image: "assets/img/certificates/my-certificate.jpg",
+  //     verify: "https://link-to-verify"
+  //   },
+  // ---------------------------------------------------------------
+  certifications: [
+  ],
+
+  // ---------------------------------------------------------------
+  // SERVICES (hidden while empty). Example:
+  //   {
+  //     id: "data-cleaning",
+  //     icon: "bi-bar-chart",
+  //     title: "Data cleaning",
+  //     summary: "One sentence about the service.",
+  //     description: ["Longer text for the details page. Leave [ ] for no page."],
+  //     points: ["What is included"],
+  //     image: ""
+  //   },
+  // ---------------------------------------------------------------
+  services: [
+  ],
+
+  // ---------------------------------------------------------------
+  // TESTIMONIALS (hidden while empty)
+  // Only add real words from real people, with their permission. Example:
+  //   { quote: "What they said.", name: "Their name", role: "Their role", photo: "" },
+  // ---------------------------------------------------------------
+  testimonials: [
+  ],
+
+  // ---------------------------------------------------------------
+  // CONTACT
+  // With formEndpoint empty, the form opens the visitor's email app with the
+  // message filled in. To receive messages directly, create a free form at a
+  // service such as formspree.io and paste its address here.
+  // mapEmbed: the address inside src="..." from Google Maps > Share > Embed.
+  // ---------------------------------------------------------------
+  contact: {
+    text: "Have a project, an opportunity or a question? I'd be glad to hear from you.",
+    formEndpoint: "",
+    mapEmbed: ""
+  }
+};
