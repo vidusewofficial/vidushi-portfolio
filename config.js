@@ -16,10 +16,10 @@ window.PORTFOLIO = {
     name: "Vidushi Sewmika",
     photo: "assets/img/profile.jpg",
     // Typed one after another on the home screen, after "I'm". Do not use commas.
-    typed: ["an aspiring Data Scientist", "a Data Science undergraduate", "a Python developer"],
+    typed: ["an aspiring Data Scientist", "a Data Science undergraduate", "passionate about Machine Learning", "a Python developer"],
     email: "vidusewofficial@gmail.com",
     phone: "",
-    location: "Sri Lanka",
+    location: "Colombo, Sri Lanka",
     social: {
       linkedin: "https://www.linkedin.com/in/vidushi-sewmika-6a9350255",
       github: "https://github.com/vidusewofficial",
@@ -35,15 +35,15 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   about: {
     heading: "Data Science undergraduate and aspiring Data Scientist",
-    intro: "I'm currently studying for a degree in Data Science, with a strong interest in Artificial Intelligence and Software Development.",
+    intro: "I'm an undergraduate at SLIIT studying for a BSc (Hons) in Information Technology, specialising in Data Science. I'm passionate about coding, machine learning and Artificial Intelligence.",
     text: [
-      "I enjoy learning new technologies, solving problems, and building practical projects that turn ideas into meaningful solutions.",
-      "I'm continuously developing my technical knowledge through academic studies, certifications, and hands-on projects, with a goal of becoming a skilled technology professional."
+      "I'm building my skills in programming, data analysis and AI through my studies, online courses and hands-on projects, from Python scripts to data analysis with libraries like pandas.",
+      "My goal is to grow into a skilled machine learning engineer and contribute to AI solutions that solve real-world problems. I'm a quick learner, highly motivated, and always looking for opportunities to collaborate and grow."
     ],
     facts: [
-      { label: "Degree", value: "Data Science (in progress)" },
+      { label: "Degree", value: "BSc (Hons) in IT, specialising in Data Science (in progress)" },
       { label: "University", value: "SLIIT" },
-      { label: "Location", value: "Sri Lanka" },
+      { label: "Location", value: "Colombo, Sri Lanka" },
       { label: "Email", value: "vidusewofficial@gmail.com" },
       { label: "Birthday", value: "" },
       { label: "Website", value: "" },
@@ -67,10 +67,10 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   skills: [
     { category: "Programming Languages", items: ["Python", "Java", "JavaScript", "SQL"], next: [] },
-    { category: "Data Analysis", items: ["NumPy", "Jupyter Notebook"], next: ["Pandas", "Matplotlib", "Seaborn"] },
+    { category: "Data Analysis", items: ["pandas", "NumPy", "Matplotlib", "Seaborn", "Jupyter Notebook", "Excel"], next: [] },
     { category: "Databases", items: ["MySQL"], next: [] },
     { category: "Web Development", items: ["React", "Spring Boot", "REST APIs", "HTML", "CSS"], next: [] },
-    { category: "Tools", items: ["GitHub", "Postman", "Maven", "Vite", "Anaconda"], next: [] }
+    { category: "Tools", items: ["Git", "GitHub", "Postman", "Maven", "Vite", "Anaconda"], next: [] }
   ],
 
   // ---------------------------------------------------------------
@@ -78,11 +78,25 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   education: [
     {
-      title: "Undergraduate degree in Data Science", // replace with your exact degree title
-      period: "In progress",                         // for example "2025 - Present"
+      title: "BSc (Hons) in Information Technology, specialising in Data Science",
+      period: "March 2025 - Present",
       place: "SLIIT, Faculty of Computing",
       text: "",                                      // for example "Year 2, Semester 1"
       points: ["Built WebTourGuide, a tour guide platform, as part of a university group project."]
+    },
+    {
+      title: "G.C.E. Advanced Level",
+      period: "January 2020 - February 2023",
+      place: "Mo/Malwattawala National College",
+      text: "",
+      points: []
+    },
+    {
+      title: "G.C.E. Ordinary Level",
+      period: "January 2018 - December 2019",
+      place: "Mo/Malwattawala National College",
+      text: "",
+      points: []
     }
   ],
 
@@ -97,6 +111,13 @@ window.PORTFOLIO = {
   //   },
   // ---------------------------------------------------------------
   experience: [
+    {
+      title: "Assistant",
+      period: "May 2024 - November 2024",
+      place: "People's Bank Sri Lanka, Wellawaya",
+      text: "",
+      points: []
+    }
   ],
 
   // ---------------------------------------------------------------
@@ -211,7 +232,14 @@ window.PORTFOLIO = {
   //     verify: "https://link-to-verify"
   //   },
   // ---------------------------------------------------------------
+  // Add issuer, date, image and verify link when you have them.
   certifications: [
+    { title: "Introduction to GitHub Concepts", issuer: "DataCamp", date: "December 2026", image: "assets/img/certificates/datacamp-intro-github-concepts.jpg", verify: "https://www.datacamp.com/completed/statement-of-accomplishment/course/fb7fc540a5b8d08f5696967c5644dacc6113c90c" },
+    { title: "Intermediate Git", issuer: "DataCamp", date: "December 2026", image: "assets/img/certificates/datacamp-intermediate-git.jpg", verify: "https://www.datacamp.com/completed/statement-of-accomplishment/course/6fa16ad86c1b7c3e5dbc130eac80d6cae87011b5" },
+    { title: "Introduction to Git", issuer: "DataCamp", date: "December 2026", image: "assets/img/certificates/datacamp-intro-git.jpg", verify: "https://www.datacamp.com/completed/statement-of-accomplishment/course/829c3198578d7dd260295fc910668ca1b9216137" },
+    { title: "Programming for Everybody (Getting Started with Python)", issuer: "University of Michigan, through Coursera", date: "December 2026", image: "assets/img/certificates/coursera-programming-for-everybody.jpg", verify: "https://www.coursera.org/account/accomplishments/verify/OOKCFCAUMNBV" },
+    { title: "Grammar Matters (Statement of participation)", issuer: "", date: "", image: "", verify: "" },
+    { title: "Data Analysis: Visualisations in Excel", issuer: "", date: "", image: "", verify: "" }
   ],
 
   // ---------------------------------------------------------------
