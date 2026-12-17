@@ -118,6 +118,27 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   projects: [
     {
+      id: "student-performance-analysis",
+      title: "Student Performance Analysis",
+      category: "Data Science",
+      type: "Data analysis and dashboard",
+      date: "",
+      summary: "An analysis of 1,044 student records with an interactive Streamlit dashboard.",
+      description: [
+        "An analysis of 1,044 real student records from the UCI Student Performance dataset, with an interactive dashboard that shows which factors are associated with final grades and which records may point to a need for academic support.",
+        "78% of records passed. Past failures had the strongest link with lower final grades, and a simple rule using the first two grades, past failures and absences flagged most failures early: of the 150 records at the high support level, 77% did not pass.",
+        "The analysis was done in Jupyter notebooks with pandas, NumPy, SciPy, Matplotlib and Seaborn, the dashboard was built with Streamlit and Plotly, and the code is checked with pytest."
+      ],
+      tags: ["Python", "pandas", "NumPy", "Matplotlib", "Seaborn", "SciPy", "Plotly", "Streamlit", "pytest"],
+      code: "https://github.com/vidusewofficial/student-performance-analysis",
+      demo: "https://vidusew-student-performanc.streamlit.app/",
+      images: [
+        { file: "assets/img/portfolio/student-performance-1.jpg", alt: "Student Performance Dashboard with grade distribution, pass rate and absences charts" },
+        { file: "assets/img/portfolio/student-performance-2.jpg", alt: "Correlation heatmap of student factors and grades" },
+        { file: "assets/img/portfolio/student-performance-3.jpg", alt: "Scatter plot of absences against final grades" }
+      ]
+    },
+    {
       id: "webtourguide",
       title: "WebTourGuide",
       category: "Web Development",
