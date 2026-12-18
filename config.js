@@ -139,6 +139,27 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   projects: [
     {
+      id: "supermarket-sales-analysis",
+      title: "Supermarket Sales Analysis",
+      category: "Data Science",
+      type: "Business intelligence and dashboard",
+      date: "",
+      summary: "An analysis of 1,000 supermarket transactions with a six-page Streamlit dashboard.",
+      description: [
+        "An end-to-end data analysis and business intelligence project on 1,000 real supermarket transactions from three branches in Myanmar (January to March 2019, Kaggle Supermarket Sales dataset), with an interactive dashboard and business recommendations.",
+        "Total revenue was $322,967. Branch C (Naypyitaw) earned the most, Food and beverages was the top product line, Saturday was the busiest day and 19:00 the peak hour, and members brought in 50.8% of revenue. Because the dataset has no cost data, the analysis focuses on revenue rather than profit.",
+        "The data was cleaned and explored in Python and Jupyter with pandas, NumPy, Matplotlib and Seaborn. The dashboard, built with Streamlit and Plotly, has six pages with filters and CSV and Markdown downloads, and the project is checked by 84 pytest tests."
+      ],
+      tags: ["Python", "pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "Streamlit", "pytest"],
+      code: "https://github.com/vidusewofficial/supermarket-sales-analysis",
+      demo: "https://supermart-sales-analysis.streamlit.app",
+      images: [
+        { file: "assets/img/portfolio/supermarket-sales-1.jpg", alt: "Supermarket Sales dashboard with revenue totals, weekly sales, sales by product category, branch and payment method" },
+        { file: "assets/img/portfolio/supermarket-sales-2.jpg", alt: "Sales trends page with revenue per week, revenue by weekday and hour, and a weekday by hour heatmap" },
+        { file: "assets/img/portfolio/supermarket-sales-3.jpg", alt: "Products page with revenue and items sold by product line, a product line by branch heatmap and average ratings" }
+      ]
+    },
+    {
       id: "student-performance-analysis",
       title: "Student Performance Analysis",
       category: "Data Science",
