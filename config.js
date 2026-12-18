@@ -152,7 +152,7 @@ window.PORTFOLIO = {
       ],
       tags: ["Python", "pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "Streamlit", "pytest"],
       code: "https://github.com/vidusewofficial/supermarket-sales-analysis",
-      demo: "https://supermart-sales-analysis.streamlit.app",
+      demo: "https://supermarket-sales-analysis-vidusew.streamlit.app/",
       images: [
         { file: "assets/img/portfolio/supermarket-sales-1.jpg", alt: "Supermarket Sales dashboard with revenue totals, weekly sales, sales by product category, branch and payment method" },
         { file: "assets/img/portfolio/supermarket-sales-2.jpg", alt: "Sales trends page with revenue per week, revenue by weekday and hour, and a weekday by hour heatmap" },
