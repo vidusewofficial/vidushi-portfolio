@@ -139,6 +139,27 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   projects: [
     {
+      id: "netflix-content-analysis",
+      title: "Netflix Content Analysis",
+      category: "Data Science",
+      type: "Exploratory analysis and dashboard",
+      date: "",
+      summary: "An analysis of 8,806 Netflix movies and TV shows with a seven-section Streamlit dashboard.",
+      description: [
+        "An end-to-end data science project on the public Kaggle Netflix titles dataset (8,806 movies and TV shows, added from 2008 to September 2021). It looks at what the catalogue contains, where the content comes from, how it is rated and how it grew.",
+        "The catalogue is 69.6% movies and 30.4% TV shows. Additions peaked at 2,015 titles in 2019. The United States appears on 46.3% of titles with a known country, followed by India and the UK. South Korea and Japan lean towards TV, while India is almost all film. TV-MA and TV-14 cover 61% of titles, and 67% of TV shows have a single season.",
+        "A tested Python pipeline cleans the data and builds 22 new features. Four Jupyter notebooks answer 23 analytical questions with 33 charts, using chi-square, Kruskal-Wallis, Mann-Whitney U and Spearman tests reported with effect sizes. The Netflix-styled Streamlit and Plotly dashboard has seven sections, including a world map, global filters, title search and CSV download."
+      ],
+      tags: ["Python", "pandas", "NumPy", "SciPy", "Matplotlib", "Seaborn", "Plotly", "Streamlit"],
+      code: "https://github.com/vidusewofficial/netflix-content-analysis",
+      demo: "https://netflix-content-analysis-vidusew.streamlit.app/",
+      images: [
+        { file: "assets/img/portfolio/netflix-content-1.jpg", alt: "Netflix Content Insights overview with title totals, movie and TV split, yearly additions, top countries, genres and ratings" },
+        { file: "assets/img/portfolio/netflix-content-2.jpg", alt: "Geographical insights page with a world map of titles per country, top producing countries and a country comparison" },
+        { file: "assets/img/portfolio/netflix-content-3.jpg", alt: "Genre analysis page with the most popular genres, a genre treemap and movie versus TV genre comparison" }
+      ]
+    },
+    {
       id: "supermarket-sales-analysis",
       title: "Supermarket Sales Analysis",
       category: "Data Science",
