@@ -139,6 +139,27 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   projects: [
     {
+      id: "spotify-music-analytics",
+      title: "Spotify Music Analytics",
+      category: "Data Science",
+      type: "Analysis, machine learning and dashboard",
+      date: "",
+      summary: "An end-to-end analysis of 28,352 tracks with SQL, a popularity classifier and an eight-page Streamlit dashboard.",
+      description: [
+        "An end-to-end data science project on the public TidyTuesday Spotify Songs dataset (28,352 tracks by 10,692 artists across six genres and 24 sub-genres, collected in January 2020). A single command downloads, validates and cleans the data, exports CSVs and builds a normalised SQLite database with 10 parameterised analytical queries.",
+        "Pop has the highest mean popularity (45.9) and EDM the lowest (34.1). Releases peak in 2019, energy and loudness are strongly correlated (r = 0.68), and no single audio feature predicts popularity well: every Spearman correlation is below 0.2 in absolute value.",
+        "A random forest classifies whether a track is popular, with leakage controls: an artist-grouped train/test split and a threshold computed on the training set only. It reaches a ROC-AUC of 0.748 against a 0.5 baseline. The dark-theme Streamlit and Plotly dashboard has eight pages, global filters and a what-if predictor, and 49 pytest tests run in CI with GitHub Actions."
+      ],
+      tags: ["Python", "pandas", "NumPy", "SQL", "SQLite", "scikit-learn", "Plotly", "Streamlit"],
+      code: "https://github.com/vidusewofficial/spotify-music-analytics-",
+      demo: "https://spotify-music-analytics-vidusew.streamlit.app/",
+      images: [
+        { file: "assets/img/portfolio/spotify-music-1.jpg", alt: "Spotify Music Analytics overview with track, artist and album totals, releases over time, top artists, genre distribution and song characteristics" },
+        { file: "assets/img/portfolio/spotify-music-2.jpg", alt: "Genre analytics page with tracks per genre, share of tracks, mean popularity by genre and popularity spread" },
+        { file: "assets/img/portfolio/spotify-music-3.jpg", alt: "Machine learning page with model metrics, a model comparison table, confusion matrix and ROC curves" }
+      ]
+    },
+    {
       id: "netflix-content-analysis",
       title: "Netflix Content Analysis",
       category: "Data Science",
@@ -276,6 +297,8 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   // Add issuer, date, image and verify link when you have them.
   certifications: [
+    { title: "GitHub Foundations", issuer: "DataCamp", date: "December 2026", image: "assets/img/certificates/datacamp-github-foundations.jpg", verify: "https://www.datacamp.com/completed/statement-of-accomplishment/track/b6ed560f058113fb68fc05cbe95e69233dc30ad0" },
+    { title: "Intermediate GitHub Concepts", issuer: "DataCamp", date: "December 2026", image: "assets/img/certificates/datacamp-intermediate-github-concepts.jpg", verify: "https://www.datacamp.com/completed/statement-of-accomplishment/course/c2f87975a2cf02dfc827aebce0b298cf0d3c5e61" },
     { title: "Introduction to GitHub Concepts", issuer: "DataCamp", date: "December 2026", image: "assets/img/certificates/datacamp-intro-github-concepts.jpg", verify: "https://www.datacamp.com/completed/statement-of-accomplishment/course/fb7fc540a5b8d08f5696967c5644dacc6113c90c" },
     { title: "Intermediate Git", issuer: "DataCamp", date: "December 2026", image: "assets/img/certificates/datacamp-intermediate-git.jpg", verify: "https://www.datacamp.com/completed/statement-of-accomplishment/course/6fa16ad86c1b7c3e5dbc130eac80d6cae87011b5" },
     { title: "Introduction to Git", issuer: "DataCamp", date: "December 2026", image: "assets/img/certificates/datacamp-intro-git.jpg", verify: "https://www.datacamp.com/completed/statement-of-accomplishment/course/829c3198578d7dd260295fc910668ca1b9216137" },
