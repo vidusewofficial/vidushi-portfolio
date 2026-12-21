@@ -139,6 +139,27 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   projects: [
     {
+      id: "youtube-channel-analysis",
+      title: "YouTube Channel Analysis",
+      category: "Data Science",
+      type: "Analytics platform, machine learning and dashboard",
+      date: "",
+      summary: "A ten-page Streamlit analytics app that analyses any public YouTube channel through the YouTube Data API v3 or an uploaded CSV.",
+      description: [
+        "A YouTube channel analytics platform built with Python and Streamlit. It fetches a channel's public statistics and its videos (titles, descriptions, publish dates, durations, views, likes and comments) through the YouTube Data API v3, or reads an uploaded CSV that is validated against a documented schema, including YouTube Studio exports. The API key is kept in Streamlit Secrets and never stored in the code.",
+        "Ten dashboard pages cover channel overview, video performance, engagement, subscribers, publishing patterns, content types, view trends, video and channel comparison, machine learning insights, and downloadable HTML, Markdown and CSV reports. The analysis uses engagement rates, Shorts detection, Spearman correlations, Mann-Whitney U and Kruskal-Wallis tests. Public statistics are kept separate from private YouTube Analytics metrics, and subscriber history is built only from real snapshots, never invented.",
+        "K-Means clusters videos by performance, and Linear Regression, a Decision Tree and a Random Forest are compared against a baseline using only information known before publication, to avoid data leakage. The app reports honestly that these models explain only a small share of the variation in views. The dark-theme Plotly dashboard is checked by 122 pytest tests, and the screenshots use a clearly labelled synthetic demo channel."
+      ],
+      tags: ["Python", "pandas", "NumPy", "YouTube Data API", "scikit-learn", "SciPy", "Plotly", "Streamlit", "pytest"],
+      code: "https://github.com/vidusewofficial/youtube-channel-analysis",
+      demo: "https://youtube-channel-analysis-vidusew.streamlit.app/",
+      images: [
+        { file: "assets/img/portfolio/youtube-channel-1.jpg", alt: "YouTube Channel Analytics overview with views, subscribers, videos and engagement rate cards, a monthly performance chart, content distribution and the top video" },
+        { file: "assets/img/portfolio/youtube-channel-2.jpg", alt: "Engagement analysis page with engagement rate cards, engagement rate by publish month and a reach versus engagement scatter plot" },
+        { file: "assets/img/portfolio/youtube-channel-3.jpg", alt: "Machine learning page with K-Means video clusters on a PCA projection and an elbow and silhouette chart for choosing k" }
+      ]
+    },
+    {
       id: "spotify-music-analytics",
       title: "Spotify Music Analytics",
       category: "Data Science",
