@@ -174,62 +174,108 @@
       $("cv-area").append(el("p", "cv-soon", icon("bi-clock"), " My CV will be available to download here soon."));
     }
 
-    // Projects
+    // Projects and certifications: cards that stack on top of each other as you scroll
+    const number = (i) => String(i + 1).padStart(2, "0");
+    const gallery = (pictures, name, title) => pictures.map((picture) => {
+      const a = link("stack-shot glightbox", picture.file, image("", picture.file, picture.alt));
+      a.dataset.gallery = name;
+      a.title = title;
+      return a;
+    });
+    function stackCard(i, extraClass, { title, subtitle, actions, media, body }) {
+      const card = el("article", `stack-card ${extraClass}`,
+        el("header", "stack-head",
+          el("span", "stack-num", number(i)),
+          el("div", "stack-title", el("h3", "", title), subtitle && el("p", "", subtitle)),
+          el("div", "stack-actions", actions)),
+        media,
+        body);
+      card.style.setProperty("--i", i);
+      return card;
+    }
+
     if (section("portfolio", has(data.projects))) {
-      const slug = (text) => `filter-${text.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+      const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
       const categories = [...new Set(data.projects.map((p) => p.category))];
+      const stack = $("portfolio-list");
+      stack.append(...data.projects.map((p, i) => {
+        const details = `portfolio-details.html?project=${encodeURIComponent(p.id)}`;
+        const card = stackCard(i, "", {
+          title: link("", details, p.title),
+          subtitle: [p.category, p.type].filter(Boolean).join(" · "),
+          actions: [
+            p.demo && link("stack-btn", p.demo, icon("bi-box-arrow-up-right"), " Live demo"),
+            p.code && link("stack-btn stack-btn-outline", p.code, icon("bi-github"), " Code")
+          ],
+          media: has(p.images) && el("div", `stack-media shots-${Math.min(p.images.length, 3)}`,
+            gallery(p.images.slice(0, 3), p.id, p.title)),
+          body: el("div", "stack-body",
+            el("p", "", p.summary, " ", link("stack-more", details, "Read more")),
+            tags(p.tags))
+        });
+        card.dataset.category = slug(p.category);
+        return card;
+      }));
+
       const filters = $("portfolio-filters");
       if (categories.length > 1) {
         filters.append(...["All", ...categories].map((name, i) => {
           const button = el("li", i === 0 ? "filter-active" : "", name);
-          button.dataset.filter = i === 0 ? "*" : `.${slug(name)}`;
           button.tabIndex = 0;
           button.setAttribute("role", "button");
+          button.addEventListener("click", () => {
+            filters.querySelector(".filter-active").classList.remove("filter-active");
+            button.classList.add("filter-active");
+            let shown = 0;
+            stack.querySelectorAll(".stack-card").forEach((card) => {
+              card.hidden = i !== 0 && card.dataset.category !== slug(name);
+              if (!card.hidden) card.style.setProperty("--i", shown++);
+            });
+            window.dispatchEvent(new Event("scroll"));
+          });
           button.addEventListener("keydown", (e) => { if (e.key === "Enter") button.click(); });
           return button;
         }));
       } else {
         filters.remove();
       }
-      $("portfolio-list").append(...data.projects.map((p) => {
-        const details = `portfolio-details.html?project=${encodeURIComponent(p.id)}`;
-        const previews = p.images.map((picture, i) => {
-          const a = link(i === 0 ? "glightbox preview-link" : "glightbox d-none", picture.file, i === 0 && icon("bi-zoom-in"));
-          a.dataset.gallery = p.id;
-          a.title = p.title;
-          if (i === 0) a.setAttribute("aria-label", `View pictures of ${p.title}`);
-          return a;
-        });
-        const more = link("details-link", details, icon("bi-link-45deg"));
-        more.setAttribute("aria-label", `More about ${p.title}`);
-        return el("div", `col-lg-4 col-md-6 portfolio-item isotope-item ${slug(p.category)}`,
-          el("div", "project-card",
-            has(p.images) && el("div", "portfolio-content",
-              image("img-fluid", p.images[0].file, p.images[0].alt),
-              el("div", "portfolio-info", previews, more)),
-            el("div", "project-text",
-              el("h3", "", link("", details, p.title)),
-              el("p", "project-type", p.type),
-              el("p", "", p.summary),
-              tags(p.tags),
-              el("p", "project-links",
-                p.code && link("", p.code, icon("bi-github"), " View code"),
-                p.demo && link("", p.demo, icon("bi-box-arrow-up-right"), " Live demo")))));
-      }));
     }
 
-    // Certifications
     if (section("certifications", has(data.certifications))) {
-      $("certifications-list").append(...data.certifications.map((c) => {
-        const preview = c.image && link("glightbox", c.image, image("img-fluid", c.image, `Certificate: ${c.title}`));
-        if (preview) preview.dataset.gallery = "certificates";
-        return el("div", "col-lg-4 col-md-6",
-          el("div", "project-card", preview,
-            el("div", "project-text",
-              el("h3", "", c.title),
-              el("p", "project-type", [c.issuer, c.date].filter(Boolean).join(", ")),
-              c.verify && el("p", "project-links", link("", c.verify, icon("bi-patch-check"), " Verify certificate")))));
-      }));
+      $("certifications-list").append(...data.certifications.map((c, i) => stackCard(i, "stack-cert", {
+        title: c.title,
+        subtitle: [c.issuer, c.date].filter(Boolean).join(" · "),
+        actions: c.verify && link("stack-btn", c.verify, icon("bi-patch-check"), " Verify"),
+        media: c.image
+          ? el("div", "stack-media shots-1", gallery([{ file: c.image, alt: `Certificate: ${c.title}` }], "certificates", c.title))
+          : el("div", "stack-media stack-placeholder", icon("bi-award"))
+      })));
+    }
+
+    // While a card is being covered by the next one, shrink and dim it a little
+    const stacks = [...document.querySelectorAll(".stack")];
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let queued = false;
+    function updateStacks() {
+      queued = false;
+      stacks.forEach((stack) => {
+        const cards = [...stack.querySelectorAll(".stack-card:not([hidden])")];
+        cards.forEach((card, k) => {
+          const next = cards[k + 1];
+          let cover = 0;
+          if (next && !calm.matches) {
+            const box = card.getBoundingClientRect();
+            cover = Math.min(Math.max((box.bottom - next.getBoundingClientRect().top) / box.height, 0), 1);
+          }
+          card.style.setProperty("--cover", cover.toFixed(3));
+        });
+      });
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(updateStacks); } };
+    if (stacks.length) {
+      window.addEventListener("scroll", queue, { passive: true });
+      window.addEventListener("resize", queue);
+      queue();
     }
 
     // Services

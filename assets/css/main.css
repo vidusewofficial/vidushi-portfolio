@@ -1455,3 +1455,264 @@ section,
     scroll-behavior: auto;
   }
 }
+
+/*--------------------------------------------------------------
+# Stacking cards (Projects and Certifications)
+# Each card sticks near the top while the next one slides over it.
+--------------------------------------------------------------*/
+.stack {
+  --stack-top: 24px;
+  --stack-step: 18px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-bottom: 20px;
+}
+
+.stack-card {
+  --cover: 0;
+  position: sticky;
+  top: calc(var(--stack-top) + var(--i, 0) * var(--stack-step));
+  margin-bottom: 48px;
+  padding: 24px;
+  border-radius: 22px;
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--heading-color), transparent 92%);
+  box-shadow: 0 -6px 30px rgba(5, 13, 24, 0.06), 0 14px 40px rgba(5, 13, 24, 0.10);
+  transform: scale(calc(1 - var(--cover) * 0.05));
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+.stack-card:last-child {
+  margin-bottom: 0;
+}
+
+/* Darkens a card as the next one covers it */
+.stack-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #050d18;
+  opacity: calc(var(--cover) * 0.18);
+  pointer-events: none;
+}
+
+.stack-card[hidden] {
+  display: none;
+}
+
+.stack-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.stack-num {
+  flex-shrink: 0;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--heading-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.stack-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.stack-title h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.stack-title h3 a {
+  color: var(--heading-color);
+}
+
+.stack-title h3 a:hover {
+  color: var(--accent-color);
+}
+
+.stack-title p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
+}
+
+.stack-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.stack-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--contrast-color);
+  background: #0f78ab;
+  border: 2px solid #0f78ab;
+  box-shadow: 0 4px 16px color-mix(in srgb, #0f78ab, transparent 65%);
+  transition: 0.25s;
+}
+
+.stack-btn:hover {
+  color: var(--contrast-color);
+  background: var(--heading-color);
+  border-color: var(--heading-color);
+}
+
+.stack-btn-outline {
+  color: #0f78ab;
+  background: transparent;
+  box-shadow: none;
+}
+
+.stack-media {
+  display: grid;
+  gap: 12px;
+  height: clamp(200px, 38vh, 360px);
+}
+
+.stack-media.shots-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.stack-media.shots-3 {
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+.stack-media.shots-3 .stack-shot:first-child {
+  grid-row: span 2;
+}
+
+.stack-shot {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #f4fafd;
+}
+
+.stack-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.5s;
+}
+
+.stack-shot:hover img {
+  transform: scale(1.04);
+}
+
+.stack-cert .stack-shot img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.stack-placeholder {
+  height: 140px;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 48px;
+  color: color-mix(in srgb, var(--accent-color), transparent 40%);
+  background: #f4fafd;
+}
+
+.stack-body {
+  margin-top: 18px;
+}
+
+.stack-body p {
+  margin-bottom: 12px;
+}
+
+.stack-more {
+  font-weight: 600;
+  color: #0f78ab;
+  white-space: nowrap;
+}
+
+.portfolio .portfolio-filters {
+  margin-bottom: 32px;
+}
+
+/* Small screens: buttons go under the title, pictures get shorter */
+@media (max-width: 767px) {
+  .stack {
+    --stack-top: 12px;
+    --stack-step: 10px;
+  }
+
+  .stack-card {
+    margin-bottom: 32px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .stack-head {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+
+  .stack-num {
+    font-size: 26px;
+  }
+
+  .stack-title {
+    padding-right: 40px; /* room for the menu button */
+  }
+
+  .stack-title h3 {
+    font-size: 16px;
+  }
+
+  .stack-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .stack-media {
+    height: 190px;
+  }
+
+  .stack-body .tags {
+    display: none;
+  }
+}
+
+/* Short windows: a card might not fit on screen, so let the cards scroll normally */
+@media (max-height: 620px) {
+  .stack-card {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-card,
+  .stack-shot img {
+    transform: none;
+    transition: none;
+  }
+}
