@@ -139,6 +139,27 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   projects: [
     {
+      id: "ecommerce-sales-analysis",
+      title: "E-Commerce Sales Analysis",
+      category: "Data Science",
+      type: "Data analysis, customer segmentation and dashboard",
+      date: "",
+      summary: "An analysis of 541,909 online retail transactions with RFM customer segmentation and a six-page Streamlit dashboard.",
+      description: [
+        "An end-to-end data analysis project on the UCI Online Retail dataset: 541,909 transaction rows from a UK-based online store (December 2010 to December 2011). A Python pipeline downloads, checks and cleans the data. It also matches cancellations to their original sales, so an order that was later cancelled does not count as revenue.",
+        "The cleaned data holds £9.82M of revenue from 19,648 orders. The analysis found that the UK brings in 84.7% of revenue, November 2011 was the strongest month, and the top 10% of known customers generate 60% of known-customer revenue. RFM (recency, frequency, monetary) scoring groups customers into five segments and highlights 551 At Risk customers who have spent £801.9K.",
+        "The Streamlit dashboard has six pages: executive overview, sales, products, customers, geography and business insights. Date, country and product filters, plus a customer segment filter, update the figures and Plotly charts, and the filtered data can be downloaded. The project includes 26 pytest tests, and its limits are documented: the data covers about one year and has no costs, so it describes revenue, not profit."
+      ],
+      tags: ["Python", "pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "Streamlit", "RFM Analysis", "pytest"],
+      code: "https://github.com/vidusewofficial/-ecommerce-sales-analysis",
+      demo: "https://ecommerce-sales-analysis-vidusew.streamlit.app/",
+      images: [
+        { file: "assets/img/portfolio/ecommerce-sales-1.jpg", alt: "E-Commerce Sales Analysis overview with revenue, orders, customers and average order value cards, a monthly revenue trend and the top 10 products" },
+        { file: "assets/img/portfolio/ecommerce-sales-2.jpg", alt: "Customer analysis page with repeat customer cards, customers by RFM segment and each segment's share of customers and revenue" },
+        { file: "assets/img/portfolio/ecommerce-sales-3.jpg", alt: "Geographic analysis page with market cards and a world map of revenue by country" }
+      ]
+    },
+    {
       id: "youtube-channel-analysis",
       title: "YouTube Channel Analysis",
       category: "Data Science",
