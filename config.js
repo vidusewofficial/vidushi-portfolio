@@ -139,6 +139,27 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   projects: [
     {
+      id: "customer-purchase-analysis",
+      title: "Customer Purchase Analysis",
+      category: "Data Science",
+      type: "Customer segmentation, retention analysis and dashboard",
+      date: "",
+      summary: "A study of who buys, how often and who comes back, with RFM segments, cohort retention and an eight-page Streamlit dashboard.",
+      description: [
+        "A customer-focused analysis of the UCI Online Retail dataset: 541,909 rows from a UK online gift shop (December 2010 to December 2011). It uses the same public data as my E-Commerce Sales Analysis, but asks a different question: which customers are valuable, and how many come back? Cancelled units, including partial returns, are subtracted from the purchase they reverse, so revenue is net.",
+        "The cleaned data holds £9.76M of net revenue from 19,639 orders and 4,324 known customers. RFM (recency, frequency, monetary) scoring groups them into six segments: Champions are 18% of customers and bring in 63% of customer revenue. 65% of customers ordered more than once, and half of repeat purchases come within 28 days. In an average month, 39% of that month's customers buy again the next month.",
+        "The Streamlit dashboard has eight pages, including segmentation, retention and geography. Filters for date, country, product and customer segment update the Plotly charts, the written insights and the recommendations. The project includes five Jupyter notebooks and 68 pytest tests. Its limits are documented: one year of data cannot confirm a yearly season, and the findings are patterns, not proof of cause."
+      ],
+      tags: ["Python", "pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "Streamlit", "RFM Analysis", "Cohort Analysis", "pytest"],
+      code: "https://github.com/vidusewofficial/customer-purchase-analysis",
+      demo: "https://customer-purchase-analysis-vidusew.streamlit.app/",
+      images: [
+        { file: "assets/img/portfolio/customer-purchase-1.jpg", alt: "Customer Purchase Analysis overview with revenue, orders, customers and average order value cards, monthly revenue and orders, and the top 10 best-selling products" },
+        { file: "assets/img/portfolio/customer-purchase-2.jpg", alt: "Customer segmentation page with customers by RFM segment, each segment's share of customers and revenue, and purchasing behaviour by segment" },
+        { file: "assets/img/portfolio/customer-purchase-3.jpg", alt: "Customer retention page with repeat purchase rate cards and a monthly cohort retention heatmap" }
+      ]
+    },
+    {
       id: "ecommerce-sales-analysis",
       title: "E-Commerce Sales Analysis",
       category: "Data Science",
