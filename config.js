@@ -139,6 +139,27 @@ window.PORTFOLIO = {
   // ---------------------------------------------------------------
   projects: [
     {
+      id: "restaurant-sales-analysis",
+      title: "Restaurant Sales Analysis",
+      category: "Data Science",
+      type: "Data cleaning, sales analysis and dashboard",
+      date: "",
+      summary: "An analysis of two years of synthetic restaurant sales, from messy raw data to a tested cleaning pipeline and an interactive Streamlit dashboard.",
+      description: [
+        "An end-to-end data analysis project on a synthetic dataset that I generated and documented: 27,370 orders from three restaurant branches over 24 months, with realistic errors added on purpose. A Python pipeline removes 572 duplicates and repairs names, dates, prices, quantities and missing values. Because the correct values are known, tests can compare the cleaned data with the originals.",
+        "In this dataset, revenue grew 14.2% from 2025 to 2026, reaching $285,414, while gross margin slipped from 62.8% to 62.0%. Pizza is the top category with 39.7% of revenue, 6PM-9PM brings in 39% of revenue, and Saturday is the busiest day. Discounts worth $6,216 showed no clear increase in order size.",
+        "The Streamlit dashboard shows sales trends, menu items, branches, payment methods and busy times. Filters for date, branch, category and customer type update the Plotly charts, the written insights and the recommendations, and the filtered data can be downloaded. The project includes a Jupyter notebook and automated pytest tests. Its limits are documented: the findings describe synthetic data, not a real restaurant, and gross profit deducts ingredient cost only."
+      ],
+      tags: ["Python", "pandas", "NumPy", "Matplotlib", "Seaborn", "Plotly", "Streamlit", "Data Cleaning", "pytest"],
+      code: "https://github.com/vidusewofficial/restaurant-sales-analysis",
+      demo: "https://restaurant-sales-analysis-vidusew.streamlit.app/",
+      images: [
+        { file: "assets/img/portfolio/restaurant-sales-1.jpg", alt: "Restaurant Sales Analytics dashboard with revenue, orders, items sold, order value, daily revenue and gross profit cards, a monthly sales trend and the top selling menu items" },
+        { file: "assets/img/portfolio/restaurant-sales-2.jpg", alt: "Detailed analysis page with a weekly revenue and gross profit chart for 2026" },
+        { file: "assets/img/portfolio/restaurant-sales-3.jpg", alt: "Insights page with key findings, recommendations and a note that the data is synthetic" }
+      ]
+    },
+    {
       id: "customer-purchase-analysis",
       title: "Customer Purchase Analysis",
       category: "Data Science",
